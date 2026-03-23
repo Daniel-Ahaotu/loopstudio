@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+@theme {
+  /* ----------- Colors ----------- */
+
+  --color-light: oklch(100% 0.00011 271.152);
+  --color-dark: oklch(0% 0 271.152);
+  --color-grey: oklch(85% 0 271.152);
+
+  /* ----------- Typography ----------- */
+  /* Fonts */
+  --font-josefin-sans: "Josefin Sans", sans-serif;
+  --font-alata: "Alata", sans-serif;
+
+  --font-weight-700: 700;
+
+  --font-weight-300: 300;
+
+  /* below the base */
+  --text-size-2b: 0.5625rem;
+  --text-size-1b: 0.75rem;
+
+  /* the base */
+  --text-size: 0.9375rem;
+
+  /* above the base */
+  --text-size-1: 1.1875rem;
+  --text-size-2: 1.5rem;
+  --text-size-3: 1.875rem;
+  --text-size-4: 2.375rem;
+  --text-size-5: 3rem;
+  --text-size-6: 3.75rem;
+
+  /* transition */
+  --ease-in-out-3: 0.4s ease-in-out;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-alata);
+  }
+  a {
+    font-family: var(--font-josefin-sans);
+    font-weight: var(--font-weight-700);
+  }
+  p {
+    font-size: var(--text-size);
+    font-weight: var(--font-weight-700);
+    color: var(--color-grey);
+  }
+  h1 {
+    color: var(--color-light);
+  }
+  h3 {
+    color: var(--color-light);
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: var(--font-weight-300);
+    text-transform: uppercase;
+    font-family: var(--font-josefin-sans);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  /* ------- HEADER-COMPONENT ------- */
+  header {
+    background-image: url("assets/images/mobile/image-hero.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: right;
+    background-attachment: fixed;
+
+    @media (min-width: 64rem) {
+      background-image: url("assets/images/desktop/image-hero.jpg");
+      background-size: cover;
+    }
+  }
+
+  /* ------- ABOUT-IMAGE-COMPONENT ------- */
+  .about-img {
+    @media (min-width: 64rem) {
+      clip-path: polygon(0% 0%, 100% 0%, 100% 30%, 76% 30%, 77% 100%, 0% 100%);
+      justify-self: flex-end;
+    }
+  }
+
+  /* ------- BUTTON-COMPONENTS ------- */
+  .btn-primary {
+    display: inline-block;
+    padding: 0.75rem 2.5rem;
+    border: 2px solid var(--color-dark);
+    color: var(--color-dark);
+    letter-spacing: 2px;
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: var(--font-weight-700);
+    font-size: var(--text-sm);
+    transition:
+      background-color var(--ease-in-out-3),
+      color var(--ease-in-out-3);
+
+    &:hover {
+      background-color: var(--color-dark);
+      color: var(--color-light);
+    }
+  }
+
+  /* ------- CREATIONS-IMAGE-HOVER-STYLES ------- */
+  .creations-img-box img:hover {
+    opacity: 0.3;
+    transition: var(--ease-in-out-3);
+  }
+
+  .creations-img-box img:hover + h3 {
+    color: var(--color-dark);
+  }
+
+  .creations-img-box img {
+    width: 100%;
+  }
+
+  /* -------- SOCIAL-MEDIA-ICONS AFTER ELEMENT --------- */
+  .socials a {
+    anchor-name: --social-action;
+  }
+  .socials a::after {
+    content: "";
+    width: 0%;
+    height: 2px;
+    background-color: var(--color-light);
+    position: absolute;
+    position-anchor: --social-action;
+    position-area: bottom;
+    margin-top: 10px;
+    transition: var(--ease-in-out-3);
+  }
+
+  .socials a:hover::after {
+    width: 100%;
+  }
+
+  /* -------- NAV LINKS AFTER ELEMENT --------- */
+  .nav-links-after {
+    anchor-name: --nav-action;
+    position: relative;
+  }
+  .nav-links-after::after {
+    content: "";
+    width: 100%;
+    transform: scaleX(0);
+    height: 2px;
+    background-color: var(--color-light);
+    position: absolute;
+    position-anchor: --social-action;
+    position-area: bottom;
+    margin-top: 28px;
+    transition: var(--ease-in-out-3);
+  }
+
+  .nav-links-after:hover::after {
+    transform: scaleX(0.5);
+  }
+
+  /* ---------- NAVBAR-MENU-STYLES ---------- */
+  .menu {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    width: 100%;
+    inset: 0;
+    height: 100vh;
+    padding-left: 2rem;
+    z-index: 500;
+    background-color: var(--color-dark);
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .navigation-main.active {
+    display: flex;
+    width: 100%;
+    padding-inline: 2rem;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    margin-top: 3rem;
+  }
+
+  .navToggle {
+    background-image: url("assets/images/icon-hamburger.svg");
+    background-repeat: no-repeat;
+    width: 1.7rem;
+    display: block;
+    height: 1.4rem;
+    background-size: cover;
+    transition: var(--ease-in-out-3);
+  }
+
+  .navToggle.active {
+    background-image: url("assets/images/icon-close.svg");
+    height: 1.6rem;
+  }
+}
+
+/* To Run Tailwind CSS 👇👇 */
+/* npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch */
